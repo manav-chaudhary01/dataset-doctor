@@ -1,0 +1,54 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest
+.pytest_cache/
+
+# Generated output
+output/
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+
+# Data
+# Uncomment this if your data/ folder contains large/private datasets
+data/
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+*.tsbuildinfouploads/*
+node_modules/
+uploads/*
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+build/
+.venv/
+venv/

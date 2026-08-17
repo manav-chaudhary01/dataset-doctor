@@ -1,0 +1,1 @@
+- [Imported test fixtures](imported-test-fixtures.md) — distinguish missing repository sample assets from actual code regressions when validating imported projects.

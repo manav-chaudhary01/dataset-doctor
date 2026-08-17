@@ -1,0 +1,948 @@
+# AI DATASET DOCTOR — UNIFIED FRONTEND
+
+You are working on an existing GitHub project called **AI Dataset Doctor**.
+
+The repository already contains the **combined Image + Tabular Dataset Doctor backend**. Your job is to build/refine the **frontend only** and connect it to the existing backend.
+
+## 1. CRITICAL RULES
+
+### DO NOT:
+
+* Delete the existing backend.
+* Rewrite the FastAPI backend.
+* Change dataset-processing algorithms.
+* Replace existing image or tabular APIs.
+* Create fake/mock analysis data when real APIs are available.
+* Break existing functionality that already works.
+
+### YOU MAY:
+
+* Create and modify files inside `frontend/`.
+* Refactor existing React frontend code if necessary.
+* Create reusable frontend components.
+* Create API service/helper files.
+* Add frontend dependencies if required.
+* Make minimal backend changes ONLY if absolutely required for CORS/frontend integration.
+
+**Before changing anything, inspect the repository and understand the existing frontend and backend API structure.**
+
+---
+
+# 2. PRODUCT
+
+## Product Name
+
+**AI Dataset Doctor**
+
+## Tagline
+
+**Diagnose. Clean. Discover.**
+
+The product is an intelligent dataset quality and preparation platform.
+
+It supports two completely separate pipelines:
+
+### IMAGE DATASET PIPELINE
+
+* Image corruption detection
+* Resolution analysis
+* Blur detection
+* Duplicate detection
+* Visual clustering
+* Label validation
+* Visual outlier detection
+* Quarantine/cleaning
+* Reports
+
+### TABULAR DATASET PIPELINE
+
+* Dataset profiling
+* Data-quality analysis
+* Missing-value detection
+* Duplicate detection
+* Outlier detection
+* Statistics
+* Correlation analysis
+* Dimensionality reduction
+* Clustering
+* Preprocessing
+* Treatment
+* ML-readiness evaluation
+* Recommendations
+
+The frontend should provide **one unified application**, while keeping the two pipelines logically separate.
+
+---
+
+# 3. CORE USER FLOW
+
+The main experience should be:
+
+**UPLOAD → EXAMINE → DIAGNOSE → DISCOVER → PRESCRIBE**
+
+The user first selects the dataset type:
+
+### IMAGE DATASET
+
+or
+
+### TABULAR DATASET
+
+Then the frontend sends the dataset to the correct backend pipeline.
+
+Conceptually:
+
+```text
+                    AI DATASET DOCTOR
+                           |
+                    Upload Dataset
+                           |
+                  Select Dataset Type
+                     /            \
+                    /              \
+                 IMAGE           TABULAR
+                   |                |
+             Image APIs        Tabular APIs
+                   |                |
+                   \                /
+                    \              /
+                     Diagnosis
+                         |
+                  Pattern Discovery
+                         |
+                    AI Prescription
+                         |
+                  Clean / Treated Data
+```
+
+---
+
+# 4. DESIGN DIRECTION
+
+The application should feel:
+
+* Premium
+* Clinical
+* Trustworthy
+* Intelligent
+* Modern
+* Clean
+* Slightly futuristic
+
+Use approximately:
+
+**70% medical / clinical**
+**30% AI / data technology**
+
+### DO NOT USE:
+
+* Purple AI gradients
+* Cyberpunk design
+* Black neon themes
+* Excessive glowing effects
+* Generic ChatGPT UI
+* Cartoonish medical graphics
+* Excessively complicated dashboards
+
+### COLOR PALETTE
+
+Background:
+
+`#F7FBFF`
+
+White:
+
+`#FFFFFF`
+
+Light Blue:
+
+`#EAF4FF`
+
+Primary Blue:
+
+`#2F80ED`
+
+Deep Blue:
+
+`#1769AA`
+
+Dark Text:
+
+`#16324F`
+
+Success:
+
+`#27AE60`
+
+Warning:
+
+`#F2C94C`
+
+Danger:
+
+`#EB5757`
+
+Use semantic colors carefully.
+
+---
+
+# 5. BRAND CONCEPT
+
+Dataset Doctor should visually communicate:
+
+> "Your dataset gets a medical checkup before it is used for AI."
+
+Use subtle concepts such as:
+
+* Diagnosis
+* Health score
+* Checkup
+* Treatment
+* Prescription
+* Quarantine
+* Dataset health
+
+Combine these with:
+
+* Data analysis
+* Charts
+* AI scanning
+* Clustering
+* Pattern discovery
+* Data quality
+
+Use **Lucide icons** or another professional icon library.
+
+Do not use emoji as the primary UI icons.
+
+---
+
+# 6. APPLICATION STRUCTURE
+
+Create a responsive application with:
+
+### Sidebar
+
+```text
+AI Dataset Doctor
+Diagnose. Clean. Discover.
+
+Dashboard
+Dataset
+Diagnosis
+Pattern Discovery
+AI Prescription
+
+Reports
+Settings
+```
+
+The sidebar should remain persistent on desktop.
+
+On mobile, use a compact navigation/menu.
+
+---
+
+# 7. DASHBOARD
+
+Create a polished dashboard.
+
+Header:
+
+**"Good afternoon 👋"**
+
+Subtitle:
+
+**"Let's check the health of your dataset."**
+
+Main CTA:
+
+### Start a Dataset Checkup
+
+Description:
+
+**"Upload your dataset and let Dataset Doctor examine its health before model training."**
+
+---
+
+# 8. DATASET TYPE SELECTION
+
+This is one of the most important parts of the new unified frontend.
+
+Before upload, display two large selectable cards:
+
+### IMAGE DATASET
+
+Icon: Image / Scan
+
+Description:
+
+**"Analyze image quality, duplicates, visual patterns and anomalies."**
+
+### TABULAR DATASET
+
+Icon: Table / Database
+
+Description:
+
+**"Analyze data quality, statistics, outliers, correlations and ML readiness."**
+
+The selected type should have a clear blue active state.
+
+Then show:
+
+### Upload Dataset
+
+Support appropriate formats:
+
+**Image:** common image formats supported by the existing backend.
+
+**Tabular:** CSV, XLS, XLSX if supported by the existing backend.
+
+---
+
+# 9. API ARCHITECTURE
+
+IMPORTANT:
+
+**Do not assume API endpoints.**
+
+First inspect the existing FastAPI backend and identify the actual routes for:
+
+* Image pipeline
+* Tabular pipeline
+* Upload
+* Analysis
+* Clustering
+* Correlation
+* Treatment
+* Reports
+* Health/readiness
+
+Use the actual routes present in the repository.
+
+Create centralized API services:
+
+```text
+frontend/src/services/
+    imageApi.ts
+    tabularApi.ts
+    api.ts
+```
+
+Do not scatter `fetch()` calls throughout React components.
+
+Use an environment variable:
+
+```text
+VITE_API_URL
+```
+
+Do not hardcode localhost throughout the application.
+
+---
+
+# 10. TABULAR FRONTEND
+
+The existing tabular frontend may already contain working UI and API integration.
+
+**Preserve useful existing tabular functionality rather than rebuilding it unnecessarily.**
+
+The tabular interface should provide:
+
+### Dataset Overview
+
+Show:
+
+* Filename
+* Rows
+* Columns
+* Missing values
+* Duplicate rows
+* Outliers
+* Dataset health score
+
+### Dataset Preview
+
+Show:
+
+* Column names
+* Data types
+* Unique values
+* Missing values
+* Preview rows
+
+Use the actual backend response.
+
+### Diagnosis
+
+Show:
+
+* Severity
+* Problem
+* Affected column
+* Explanation
+* Recommendation
+
+### Statistics
+
+Show useful statistical information returned by the backend.
+
+### Correlations
+
+Show correlation relationships using a clean visualization.
+
+### Outliers
+
+Show affected features and outlier information.
+
+### Dimensionality
+
+Show dimensionality information returned by the backend.
+
+### Clustering
+
+Allow users to choose:
+
+**2–10 clusters**
+
+Default:
+
+**3**
+
+Display:
+
+* Cluster counts
+* PCA visualization
+* Cluster labels
+* Explained variance
+
+### ML Readiness
+
+Create a clear ML readiness section showing whether the dataset is ready for model training.
+
+### Treatment
+
+Show the treatment/preprocessing recommendations and results returned by the backend.
+
+---
+
+# 11. IMAGE FRONTEND
+
+Create the image equivalent of the tabular experience.
+
+### Image Dataset Overview
+
+Show:
+
+* Dataset name
+* Number of images
+* Number of classes if available
+* Dataset health/quality
+* Image dimensions/resolution information
+
+### Image Diagnosis
+
+Show detected problems such as:
+
+* Corrupted images
+* Blurry images
+* Resolution problems
+* Duplicate images
+* Label problems
+* Visual anomalies
+
+Use severity cards:
+
+**Critical**
+**Warning**
+**Healthy**
+**Information**
+
+### Visual Pattern Discovery
+
+Show:
+
+* Number of clusters
+* Cluster distribution
+* Visual grouping
+* Visual outliers
+
+If the backend provides embeddings/PCA/cluster coordinates, visualize them interactively.
+
+### Image Results
+
+Provide a visual gallery/grid.
+
+Each image card can show:
+
+* Thumbnail
+* Filename
+* Issue type
+* Severity
+* Cluster
+* Status
+
+### Quarantine
+
+If supported by the backend, provide a clear quarantine section.
+
+Show:
+
+**Images requiring review**
+
+Do not permanently delete files from the frontend.
+
+---
+
+# 12. DATASET HEALTH
+
+Create a prominent health card.
+
+Example:
+
+```text
+DATASET HEALTH
+
+87 / 100
+
+Healthy with minor issues
+```
+
+The score must come from the real backend.
+
+Do NOT hardcode scores.
+
+Use states such as:
+
+### 90–100
+
+Excellent
+
+### 75–89
+
+Healthy with minor issues
+
+### 50–74
+
+Needs attention
+
+### Below 50
+
+Critical
+
+If the image backend uses a different scoring system, use its actual response appropriately.
+
+---
+
+# 13. AI SCANNING EXPERIENCE
+
+When analysis is running, show a polished scanning/checkup interface.
+
+Example stages:
+
+```text
+Reading dataset...
+        ↓
+Examining structure...
+        ↓
+Checking data quality...
+        ↓
+Detecting anomalies...
+        ↓
+Analyzing patterns...
+        ↓
+Preparing diagnosis...
+        ↓
+Diagnosis complete ✓
+```
+
+For images, use appropriate messages such as:
+
+```text
+Scanning image files...
+Checking image integrity...
+Analyzing visual quality...
+Detecting duplicates...
+Generating visual representations...
+Discovering visual patterns...
+Preparing diagnosis...
+```
+
+For tabular:
+
+```text
+Reading dataset...
+Profiling columns...
+Checking missing values...
+Detecting outliers...
+Analyzing correlations...
+Evaluating ML readiness...
+Preparing diagnosis...
+```
+
+This animation must correspond to the actual API request.
+
+Do not fake successful analysis.
+
+---
+
+# 14. DIAGNOSIS PAGE
+
+Title:
+
+## Dataset Diagnosis
+
+Subtitle:
+
+**"Here's what Dataset Doctor found."**
+
+Use medical-style diagnosis cards.
+
+Example:
+
+```text
+CRITICAL
+
+High Missing Values
+
+Column: income
+
+Treatment:
+Consider appropriate imputation.
+```
+
+Or:
+
+```text
+WARNING
+
+Potential Outliers
+
+Column: age
+
+Treatment:
+Review extreme observations.
+```
+
+Use actual backend recommendations.
+
+Do not invent recommendations.
+
+---
+
+# 15. AI PRESCRIPTION
+
+This should be the signature feature.
+
+Create a page called:
+
+# AI PRESCRIPTION
+
+Make it subtly inspired by a medical prescription.
+
+Header:
+
+```text
+AI PRESCRIPTION
+
+Dataset:
+application_test.csv
+
+Diagnosis:
+Needs Attention
+```
+
+Then display recommendations.
+
+Example structure:
+
+```text
+01
+
+Missing values detected
+
+Affected:
+income
+
+Recommended Treatment:
+...
+```
+
+```text
+02
+
+Potential outliers
+
+Affected:
+age
+
+Recommended Treatment:
+...
+```
+
+Use the actual backend recommendation data.
+
+Include:
+
+### Export Prescription
+
+If report-download functionality exists, connect it.
+
+Otherwise create the UI cleanly so the backend can be connected later.
+
+---
+
+# 16. REPORTS
+
+Create a Reports section.
+
+Show available:
+
+* Dataset quality report
+* Diagnosis report
+* Treatment report
+* Clustering report
+* Image analysis report
+
+Provide download buttons when supported by the backend.
+
+Do not create fake download functionality.
+
+---
+
+# 17. API STATES
+
+Every API call must have:
+
+### Loading
+
+Skeleton/spinner/checkup animation.
+
+### Success
+
+Display results.
+
+### Error
+
+Friendly message.
+
+Example:
+
+> "Dataset Doctor couldn't reach the analysis engine."
+
+Do not expose raw Python/FastAPI stack traces.
+
+### Empty
+
+Explain what the user needs to do.
+
+---
+
+# 18. RESPONSIVE DESIGN
+
+Must work on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+Desktop:
+
+Persistent sidebar.
+
+Mobile:
+
+Compact navigation/menu.
+
+Tables:
+
+Horizontally scrollable.
+
+Charts:
+
+Responsive.
+
+Image galleries:
+
+Responsive grid.
+
+---
+
+# 19. TECHNOLOGY
+
+Use the existing frontend stack if already configured.
+
+Prefer:
+
+* React
+* Vite
+* TypeScript
+* Tailwind CSS
+* Lucide icons
+* Recharts
+
+Do not replace the entire technology stack unnecessarily.
+
+Use reusable components.
+
+Suggested structure:
+
+```text
+frontend/
+└── src/
+    ├── components/
+    │   ├── Sidebar
+    │   ├── UploadZone
+    │   ├── DatasetTypeSelector
+    │   ├── HealthScore
+    │   ├── DiagnosisCard
+    │   ├── RecommendationCard
+    │   ├── LoadingScanner
+    │   └── ...
+    │
+    ├── pages/
+    │   ├── Dashboard
+    │   ├── Dataset
+    │   ├── Diagnosis
+    │   ├── PatternDiscovery
+    │   ├── Prescription
+    │   └── Reports
+    │
+    ├── services/
+    │   ├── api
+    │   ├── imageApi
+    │   └── tabularApi
+    │
+    ├── hooks/
+    ├── utils/
+    └── App.tsx
+```
+
+Use TypeScript interfaces/types for API responses.
+
+---
+
+# 20. IMPORTANT: REAL BACKEND DATA
+
+The backend already exists in this repository.
+
+Before implementing API integration:
+
+1. Inspect the FastAPI routes.
+2. Identify actual request parameters.
+3. Identify actual response JSON structures.
+4. Connect the frontend to those exact structures.
+
+**Do NOT invent response fields.**
+
+If an endpoint does not exist, do not pretend that it does.
+
+If a feature is not currently available in the backend, build the UI in a clearly structured way but do not fake successful results.
+
+---
+
+# 21. ENVIRONMENT
+
+Use:
+
+```text
+VITE_API_URL
+```
+
+Example:
+
+```text
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Do not hardcode the backend URL in multiple components.
+
+---
+
+# 22. PERFORMANCE
+
+Prioritize:
+
+* Fast initial load
+* Lazy loading where useful
+* Efficient rendering
+* Responsive charts
+* Optimized image previews
+* No unnecessary API requests
+
+Do not over-animate.
+
+---
+
+# 23. MOST IMPORTANT PRIORITY
+
+Because this is a hackathon project and time is limited:
+
+### PRIORITY 1
+
+Unified upload + Image/Tabular selection.
+
+### PRIORITY 2
+
+Real backend API integration.
+
+### PRIORITY 3
+
+Dashboard + health score.
+
+### PRIORITY 4
+
+Diagnosis + recommendations.
+
+### PRIORITY 5
+
+Pattern discovery/clustering.
+
+### PRIORITY 6
+
+Treatment + ML readiness + reports.
+
+### PRIORITY 7
+
+Visual polish.
+
+Do not spend excessive time on animations before the real API flow works.
+
+---
+
+# 24. FINAL USER EXPERIENCE
+
+The final application should make the story immediately obvious:
+
+```text
+                 AI DATASET DOCTOR
+
+                       UPLOAD
+                         ↓
+                 CHOOSE DATA TYPE
+                    ↙          ↘
+                IMAGE        TABULAR
+                   ↓             ↓
+                EXAMINE       EXAMINE
+                   ↓             ↓
+                DIAGNOSE      DIAGNOSE
+                    \           /
+                     \         /
+                   DISCOVER
+                       ↓
+                  PRESCRIBE
+                       ↓
+               CLEAN / TREAT
+                       ↓
+                 ML-READY DATA
+```
+
+The user should immediately understand:
+
+> **"Dataset Doctor examines my dataset like a doctor examines a patient."**
+
+Build a polished, production-quality frontend around this concept.
+
+**Start by inspecting the existing repository and frontend. Preserve all working functionality. Do not modify the backend unless absolutely necessary.**
